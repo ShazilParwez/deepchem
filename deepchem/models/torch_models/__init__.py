@@ -64,8 +64,9 @@ try:
     from deepchem.models.torch_models.tfn import TFN, TFNModel
 except ModuleNotFoundError as e:
     logger.warning(
-        f'Skipped loading modules with pytorch-geometric dependency, missing a dependency. {e}'
-    )
+    f"[Dependency Warning] Failed to load SE(3)-equivariant and related models "
+    f"(requires pytorch-geometric or similar dependencies): {e}"
+)
 try:
     from deepchem.models.torch_models.hf_models import HuggingFaceModel
     from deepchem.models.torch_models.chemberta import Chemberta
@@ -74,4 +75,6 @@ try:
     from deepchem.models.torch_models.oneformer import OneFormer
 
 except ModuleNotFoundError as e:
-    logger.warning(f'Skipped loading modules with transformers dependency. {e}')
+    logger.warning(
+    f"[Dependency Warning] Failed to load transformer-based models due to missing dependency: {e}"
+)
