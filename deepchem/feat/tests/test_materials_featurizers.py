@@ -3,6 +3,9 @@ Test featurizers for inorganic crystals.
 """
 import unittest
 import numpy as np
+import pytest
+
+pytest.importorskip("pymatgen")
 
 from deepchem.feat import ElementPropertyFingerprint, SineCoulombMatrix, CGCNNFeaturizer, ElemNetFeaturizer
 
