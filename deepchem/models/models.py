@@ -89,11 +89,15 @@ class Model(object):
             "Each model is responsible for its own predict_on_batch method.")
 
     def reload(self) -> None:
-        """
-        Reload trained model from disk.
-        """
-        raise NotImplementedError(
-            "Each model is responsible for its own reload method.")
+    """
+    Reload a previously saved model from disk.
+
+    This method restores the model state from files stored
+    in the model directory. Subclasses must override this
+    method to define how model parameters are loaded.
+    """
+    raise NotImplementedError(
+        "Each model is responsible for its own reload method.")
 
     @staticmethod
     def get_model_filename(model_dir: str) -> str:
@@ -110,11 +114,14 @@ class Model(object):
         return os.path.join(model_dir, "model_params.joblib")
 
     def save(self) -> None:
-        """Dispatcher function for saving.
+    """
+    Save the model to disk.
 
-        Each subclass is responsible for overriding this method.
-        """
-        raise NotImplementedError
+    This method acts as a dispatcher for saving model state.
+    Subclasses must override this method to define how model
+    parameters and configurations are persisted.
+    """
+    raise NotImplementedError
 
     def fit(self, dataset: Dataset):
         """
@@ -223,13 +230,23 @@ class Model(object):
             n_classes=n_classes)
 
     def get_task_type(self) -> str:
-        """
-        Currently models can only be classifiers or regressors.
-        """
-        raise NotImplementedError
+    """
+    Return the type of task handled by the model.
+
+    Returns
+    -------
+    str
+        Type of task, typically "classification" or "regression".
+    """
+    raise NotImplementedError
 
     def get_num_tasks(self) -> int:
-        """
-        Get number of tasks.
-        """
-        raise NotImplementedError
+    """
+    Return the number of prediction tasks.
+
+    Returns
+    -------
+    int
+        Number of tasks the model is configured to handle.
+    """
+    raise NotImplementedError
